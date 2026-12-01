@@ -33,7 +33,7 @@ function describeError(err: unknown): CamError {
     case "SecurityError":
       return {
         title: "相機權限被拒絕",
-        message: "瀏覽器目前封鎖了本網站的相機權限，需要重新授權才能使用拍貼機。",
+        message: "瀏覽器目前封鎖了本網站的相機權限，需要重新授權才能使用「與佛合影」。",
         hints: [settingsHint, "若使用 LINE、Facebook 等 App 內建瀏覽器，請改用 Safari 或 Chrome 開啟本頁。"],
         canRetry: true,
       };
@@ -57,7 +57,7 @@ function describeError(err: unknown): CamError {
       return {
         title: "無法開啟相機",
         message: "發生未預期的問題，請稍後再試一次。",
-        hints: ["重新整理頁面後再開啟拍貼機。"],
+        hints: ["重新整理頁面後再開啟「與佛合影」。"],
         canRetry: true,
       };
   }
@@ -340,7 +340,7 @@ export function PhotoBooth() {
         await navigator.share({
           files: [file],
           title: "佛光山台北道場｜2026年為考生祈福",
-          text: "心定，智慧開。分享我的考生祈福紀念影片。",
+          text: "心定，智慧開。分享我的「與佛合影」祈福紀念影片。",
         });
         return;
       }
@@ -378,14 +378,14 @@ export function PhotoBooth() {
         await navigator.share({
           files: [file],
           title: "佛光山台北道場｜2026年為考生祈福",
-          text: "心定，智慧開。分享我的考生祈福紀念照。",
+          text: "心定，智慧開。分享我的「與佛合影」祈福紀念照。",
         });
         return;
       }
       if (navigator.share) {
         await navigator.share({
           title: "佛光山台北道場｜2026年為考生祈福",
-          text: "心定，智慧開。分享我的考生祈福紀念照。",
+          text: "心定，智慧開。分享我的「與佛合影」祈福紀念照。",
           url: window.location.href,
         });
         return;
@@ -559,7 +559,7 @@ export function PhotoBooth() {
       {mode === "camera" && !recording && (
         <div>
           <p className="mb-2 text-sm font-semibold text-foreground">圖框樣式</p>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 gap-3" role="group" aria-label="圖框樣式">
             {FRAMES.map((f, i) => (
               <button
                 key={f.id}

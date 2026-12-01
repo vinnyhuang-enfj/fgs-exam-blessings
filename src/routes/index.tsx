@@ -9,7 +9,7 @@ export const Route = createFileRoute("/")({
       { title: "佛光山台北道場｜2026年為考生祈福" },
       {
         name: "description",
-        content: "佛光山台北道場・2026年為考生祈福。選一款祈福相框，拍下充滿祝福的紀念照，帶著安定與自信迎接每一場考試。",
+        content: "佛光山台北道場・2026年為考生祈福。使用「與佛合影」，選擇四款祈福相框，拍下充滿祝福的紀念照。",
       },
       { property: "og:title", content: "佛光山台北道場｜2026年為考生祈福" },
       { property: "og:description", content: "心定，智慧開。用一張祈福紀念照，為努力的自己加油。" },
@@ -36,7 +36,7 @@ function Index() {
       <nav className="site-nav" aria-label="主要導覽">
         {([
           ["event", "活動介紹", Heart],
-          ["booth", "祈福拍貼機", Camera],
+          ["booth", "與佛合影", Camera],
         ] as const).map(([key, label, Icon]) => (
           <button
             key={key}
@@ -56,7 +56,7 @@ function Index() {
               <p className="eyebrow">佛光山台北道場</p>
               <h1 id="event-title">2026年為考生祈福禮</h1>
               <button className="btn-gold event-cta" onClick={() => setTab("booth")}>
-                <Camera size={20} aria-hidden="true" />拍下我的祈福照
+                <Camera size={20} aria-hidden="true" />開始與佛合影
               </button>
             </div>
             <img
@@ -76,7 +76,7 @@ function Index() {
             </div>
             <div className="blessing-steps">
               {[
-                { Icon: Heart, title: "選一份祝福", text: "六款祈福相框，選擇最喜歡的祝福心意。" },
+                { Icon: Heart, title: "選一份祝福", text: "四款祈福相框，選擇最喜歡的祝福心意。" },
                 { Icon: Camera, title: "留下你的笑容", text: "允許使用相機，拍照或錄下五秒加油影片。" },
                 { Icon: Download, title: "珍藏這份力量", text: "預覽後儲存紀念照，也能分享給親友。" },
               ].map(({ Icon, title, text }) => (
@@ -92,12 +92,12 @@ function Index() {
         <section className="booth-section" aria-labelledby="booth-title">
           <div className="section-heading">
             <p className="eyebrow">2026年為考生祈福</p>
-            <h1 id="booth-title">我的祈福紀念照</h1>
-            <p>選一款祝福相框，帶著微笑與自信出發。</p>
+            <h1 id="booth-title">與佛合影</h1>
+            <p>選一款祝福相框，與佛合影，留下祈福紀念。</p>
           </div>
           <PhotoBooth />
           <p className="booth-privacy">照片與影片在您的裝置內合成，不會上傳至伺服器。</p>
-          <p className="booth-privacy">相框為主題設計示意。手機請使用 Safari 或 Chrome 開啟，並允許相機權限。</p>
+          <p className="booth-privacy">手機請使用 Safari 或 Chrome 開啟，並允許相機權限。</p>
         </section>
       )}
 

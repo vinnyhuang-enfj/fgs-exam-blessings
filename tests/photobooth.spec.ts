@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 
-const labels = ["金榜題名", "智慧如海", "心定自在", "光明前程", "福慧雙修", "自信應考"];
+const labels = ["金榜題名", "心定自在", "福慧雙修", "光明前程"];
 
 test("首頁主題、行動入口與四種螢幕寬度", async ({ page }, testInfo) => {
   await page.goto("/", { waitUntil: "networkidle" });
@@ -27,15 +27,17 @@ test("首頁主題、行動入口與四種螢幕寬度", async ({ page }, testIn
     expect(posterSize.displayedRatio).toBeCloseTo(941 / 1672, 2);
     await page.screenshot({ path: testInfo.outputPath(`home-${width}.png`), fullPage: true });
   }
-  await page.getByRole("button", { name: "拍下我的祈福照" }).click();
-  await expect(page.getByRole("heading", { name: "我的祈福紀念照" })).toBeVisible();
+  await page.getByRole("button", { name: "開始與佛合影" }).click();
+  await expect(page.getByRole("heading", { name: "與佛合影" })).toBeVisible();
   await expect(page.getByRole("button", { name: "拍照", exact: true })).toBeEnabled();
 });
 
-test("六款相框都能拍照、合成並下載包含影像的 PNG", async ({ page }, testInfo) => {
+test("四款相框都能拍照、合成並下載包含影像的 PNG", async ({ page }, testInfo) => {
   await page.goto("/", { waitUntil: "networkidle" });
-  await page.getByRole("button", { name: "祈福拍貼機", exact: true }).click();
+  await page.getByRole("button", { name: "與佛合影", exact: true }).click();
+  await expect(page.getByRole("group", { name: "圖框樣式" }).getByRole("button")).toHaveText(labels);
   for (const [index, label] of labels.entries()) {
+    await expect(page.getByRole("button", { name: label, exact: true }).getByRole("img")).toHaveAttribute("src", `/frames/buddha-0${index + 1}.png`);
     await page.getByRole("button", { name: label, exact: true }).click();
     await expect(page.getByRole("button", { name: label, exact: true })).toHaveAttribute("aria-pressed", "true");
     await expect(page.getByRole("button", { name: "拍照", exact: true })).toBeEnabled();
@@ -43,20 +45,31 @@ test("六款相框都能拍照、合成並下載包含影像的 PNG", async ({ p
     await page.getByRole("button", { name: "拍照", exact: true }).click();
     const preview = page.getByAltText("合成預覽");
     await expect(preview).toBeVisible();
-    await expect.poll(() => preview.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(1200);
-    const pixels = await preview.evaluate((img: HTMLImageElement) => {
+    await expect.poll(() => preview.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBe(1254);
+    const pixels = await preview.evaluate(async (img: HTMLImageElement, frameIndex: number) => {
       const c = document.createElement("canvas");
-      c.width = c.height = 1200;
+      c.width = c.height = 1254;
       const ctx = c.getContext("2d")!;
       ctx.drawImage(img, 0, 0);
+      const points = [[250, 400], [900, 1000], [40, 40], [450, 1150]];
+      const artwork = points.map(([x, y]) => [...ctx.getImageData(x!, y!, 1, 1).data]);
+      const original = new Image();
+      original.src = `/frames/buddha-0${frameIndex + 1}.png`;
+      await original.decode();
+      const border = [...ctx.getImageData(10, 10, 1, 1).data];
+      const photo = [...ctx.getImageData(600, 600, 1, 1).data];
+      ctx.drawImage(original, 0, 0);
       return {
-        border: [...ctx.getImageData(10, 10, 1, 1).data],
-        photo: [...ctx.getImageData(600, 600, 1, 1).data],
+        border,
+        photo,
+        artwork,
+        originalArtwork: points.map(([x, y]) => [...ctx.getImageData(x!, y!, 1, 1).data]),
       };
-    });
+    }, index);
     expect(pixels.border[3]).toBe(255);
     expect(pixels.photo[3]).toBe(255);
     expect(pixels.photo.slice(0, 3).some((value) => value > 10)).toBe(true);
+    expect(pixels.artwork).toEqual(pixels.originalArtwork);
     const downloadPromise = page.waitForEvent("download");
     await page.getByRole("button", { name: "儲存照片", exact: true }).click();
     const download = await downloadPromise;
@@ -64,8 +77,8 @@ test("六款相框都能拍照、合成並下載包含影像的 PNG", async ({ p
     const path = testInfo.outputPath(`frame-${index + 1}.png`);
     await download.saveAs(path);
     const png = await readFile(path);
-    expect(png.readUInt32BE(16)).toBe(1200);
-    expect(png.readUInt32BE(20)).toBe(1200);
+    expect(png.readUInt32BE(16)).toBe(1254);
+    expect(png.readUInt32BE(20)).toBe(1254);
     await page.getByRole("button", { name: "重新拍照", exact: true }).click();
   }
 });
@@ -73,7 +86,7 @@ test("六款相框都能拍照、合成並下載包含影像的 PNG", async ({ p
 test("手機拍照、翻轉鏡頭、分享文字及返回時釋放相機", async ({ page }, testInfo) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/", { waitUntil: "networkidle" });
-  await page.getByRole("button", { name: "祈福拍貼機", exact: true }).click();
+  await page.getByRole("button", { name: "與佛合影", exact: true }).click();
   await expect(page.getByRole("button", { name: "拍照", exact: true })).toBeEnabled();
   await page.getByRole("button", { name: "翻轉鏡頭", exact: true }).click();
   await expect(page.getByRole("button", { name: "拍照", exact: true })).toBeEnabled();
@@ -107,7 +120,7 @@ test("手機拍照、翻轉鏡頭、分享文字及返回時釋放相機", async
 
 test("祈福影片錄製、預覽與下載", async ({ page }, testInfo) => {
   await page.goto("/", { waitUntil: "networkidle" });
-  await page.getByRole("button", { name: "祈福拍貼機", exact: true }).click();
+  await page.getByRole("button", { name: "與佛合影", exact: true }).click();
   await expect(page.getByRole("button", { name: "錄影", exact: true })).toBeEnabled();
   await page.getByRole("button", { name: "錄影", exact: true }).click();
   await page.getByRole("button", { name: "開始錄影", exact: true }).click();
@@ -130,8 +143,8 @@ test("相機權限被拒絕時提供說明與重試", async ({ page }) => {
     navigator.mediaDevices.getUserMedia = async () => { throw new DOMException("Denied", "NotAllowedError"); };
   });
   await page.goto("/", { waitUntil: "networkidle" });
-  await page.getByRole("button", { name: "祈福拍貼機", exact: true }).click();
+  await page.getByRole("button", { name: "與佛合影", exact: true }).click();
   await expect(page.getByRole("button", { name: "重新嘗試", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "拍照", exact: true })).toBeDisabled();
-  await expect(page.getByText("瀏覽器目前封鎖了本網站的相機權限，需要重新授權才能使用拍貼機。")).toBeVisible();
+  await expect(page.getByText("瀏覽器目前封鎖了本網站的相機權限，需要重新授權才能使用「與佛合影」。")).toBeVisible();
 });

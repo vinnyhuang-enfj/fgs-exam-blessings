@@ -18,6 +18,7 @@ dist-ssr
 
 # Wrangler / Cloudflare
 .wrangler/
+.vercel/
 .dev.vars
 test-results/
 playwright-report/

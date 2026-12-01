@@ -228,11 +228,12 @@
 .section-heading { text-align: center; margin-bottom: 2rem; }
 .section-heading h1, .section-heading h2 { font-size: clamp(1.7rem, 3vw, 2.25rem); font-weight: 700; margin: .4rem 0 .65rem; }
 .section-heading > p:last-child { color: var(--muted-foreground); }
+.keepsake-section .section-heading > p:last-child { white-space: nowrap; font-size: clamp(.875rem, 4vw, 1rem); }
 .blessing-steps { max-width: 1000px; margin: 2.5rem auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
-.blessing-step { text-align: center; padding: 0 1rem; }
+.blessing-step { text-align: center; }
 .step-icon { width: 58px; height: 58px; display: inline-flex; align-items: center; justify-content: center; color: var(--secondary-foreground); background: var(--secondary); border-radius: 50%; margin-bottom: .9rem; }
 .blessing-step h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: .5rem; }
-.blessing-step p { color: var(--muted-foreground); font-size: .95rem; }
+.blessing-step p { color: var(--muted-foreground); font-size: clamp(.875rem, 4vw, .95rem); white-space: nowrap; }
 .booth-section { padding: 2.5rem 1rem 3rem; }
 .booth-section .text-xs { font-size: .875rem; }
 .toaster[data-sonner-toaster] { font-family: inherit; }
@@ -241,6 +242,10 @@
 .site-footer p { color: oklch(1 0 0); font-weight: 600; }
 .site-footer p span { display: block; font-weight: 400; color: oklch(1 0 0); }
 .footer-wish { margin-left: 2rem; color: var(--accent); }
+@media (max-width: 1024px) {
+  .blessing-steps { grid-template-columns: 1fr; gap: 2rem; }
+  .blessing-step { max-width: 300px; margin: auto; }
+}
 @media (max-width: 700px) {
   .site-header { padding: 1.1rem 1rem; }
   .brand { font-size: 1.05rem; gap: .6rem; }
@@ -249,8 +254,6 @@
   .header-wish { display: none; }
   .site-nav { gap: 1.2rem; }
   .event-section { padding: 1.5rem .75rem 2rem; }
-  .keepsake-section { padding: 2.5rem 1.3rem; }
-  .blessing-steps { grid-template-columns: 1fr; gap: 2rem; }
-  .blessing-step { max-width: 300px; margin: auto; }
+  .keepsake-section { padding: 2.5rem 1rem; }
   .footer-wish { flex-basis: 100%; margin-left: 0; text-align: center; }
 }

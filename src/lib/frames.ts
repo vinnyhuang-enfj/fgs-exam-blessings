@@ -1,16 +1,3 @@
-import frame01 from "@/assets/frame01.jpg.asset.json";
-import frame02 from "@/assets/frame02.jpg.asset.json";
-import frame03 from "@/assets/frame03.jpg.asset.json";
-import frame04 from "@/assets/frame04.jpg.asset.json";
-import frame05 from "@/assets/frame05-replacement.jpg.asset.json";
-import frame06 from "@/assets/frame06-replacement.jpg.asset.json";
-import frame01Hole from "@/assets/frame01-hole.png.asset.json";
-import frame02Hole from "@/assets/frame02-hole.png.asset.json";
-import frame03Hole from "@/assets/frame03-hole.png.asset.json";
-import frame04Hole from "@/assets/frame04-hole.png.asset.json";
-import frame05Hole from "@/assets/frame05-replacement-hole.png.asset.json";
-import frame06Hole from "@/assets/frame06-replacement-hole.png.asset.json";
-
 export type Rect = { x: number; y: number; w: number; h: number };
 
 export type Frame = {
@@ -27,51 +14,51 @@ export type Frame = {
 export const FRAMES: Frame[] = [
   {
     id: "frame01",
-    label: "圖框 01",
-    url: frame01.url,
-    overlay: frame01Hole.url,
-    canvas: { w: 1920, h: 1920 },
-    window: { x: 148, y: 207, w: 1627, h: 1467 },
+    label: "金榜題名",
+    url: "/frames/frame01.svg",
+    overlay: "/frames/frame01.svg",
+    canvas: { w: 1200, h: 1200 },
+    window: { x: 90, y: 220, w: 1020, h: 760 },
   },
   {
     id: "frame02",
-    label: "圖框 02",
-    url: frame02.url,
-    overlay: frame02Hole.url,
-    canvas: { w: 1920, h: 1920 },
-    window: { x: 108, y: 307, w: 1703, h: 1442 },
+    label: "智慧如海",
+    url: "/frames/frame02.svg",
+    overlay: "/frames/frame02.svg",
+    canvas: { w: 1200, h: 1200 },
+    window: { x: 90, y: 220, w: 1020, h: 760 },
   },
   {
     id: "frame03",
-    label: "圖框 03",
-    url: frame03.url,
-    overlay: frame03Hole.url,
-    canvas: { w: 1920, h: 1919 },
-    window: { x: 88, y: 145, w: 1744, h: 1568 },
+    label: "心定自在",
+    url: "/frames/frame03.svg",
+    overlay: "/frames/frame03.svg",
+    canvas: { w: 1200, h: 1200 },
+    window: { x: 90, y: 220, w: 1020, h: 760 },
   },
   {
     id: "frame04",
-    label: "圖框 04",
-    url: frame04.url,
-    overlay: frame04Hole.url,
-    canvas: { w: 1920, h: 1919 },
-    window: { x: 142, y: 253, w: 1636, h: 1542 },
+    label: "光明前程",
+    url: "/frames/frame04.svg",
+    overlay: "/frames/frame04.svg",
+    canvas: { w: 1200, h: 1200 },
+    window: { x: 90, y: 220, w: 1020, h: 760 },
   },
   {
     id: "frame05",
-    label: "圖框 05",
-    url: frame05.url,
-    overlay: frame05Hole.url,
-    canvas: { w: 1920, h: 1920 },
-    window: { x: 111, y: 211, w: 1700, h: 1573 },
+    label: "福慧雙修",
+    url: "/frames/frame05.svg",
+    overlay: "/frames/frame05.svg",
+    canvas: { w: 1200, h: 1200 },
+    window: { x: 90, y: 220, w: 1020, h: 760 },
   },
   {
     id: "frame06",
-    label: "圖框 06",
-    url: frame06.url,
-    overlay: frame06Hole.url,
-    canvas: { w: 1920, h: 1920 },
-    window: { x: 223, y: 112, w: 1473, h: 1241 },
+    label: "自信應考",
+    url: "/frames/frame06.svg",
+    overlay: "/frames/frame06.svg",
+    canvas: { w: 1200, h: 1200 },
+    window: { x: 90, y: 220, w: 1020, h: 760 },
   },
 ];
 

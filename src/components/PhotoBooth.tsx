@@ -319,7 +319,7 @@ export function PhotoBooth() {
 
   useEffect(() => cleanupRecording, []);
 
-  const videoFileName = () => `BLIA2026-${Date.now()}.${videoExtRef.current}`;
+  const videoFileName = () => `FGS-Taipei-Exam-2026-${Date.now()}.${videoExtRef.current}`;
 
   const saveVideo = async () => {
     if (!videoUrl) return;
@@ -339,8 +339,8 @@ export function PhotoBooth() {
       if (navigator.canShare?.({ files: [file] })) {
         await navigator.share({
           files: [file],
-          title: "2026國際佛光會 與大師合影",
-          text: "2026國際佛光會 世界會員代表大會｜與大師合影",
+          title: "佛光山台北道場｜2026年為考生祈福",
+          text: "心定，智慧開。分享我的考生祈福紀念影片。",
         });
         return;
       }
@@ -362,7 +362,7 @@ export function PhotoBooth() {
   };
 
 
-  const fileName = () => `BLIA2026-${Date.now()}.png`;
+  const fileName = () => `FGS-Taipei-Exam-2026-${Date.now()}.png`;
 
   const save = async () => {
     if (!result) return;
@@ -377,15 +377,15 @@ export function PhotoBooth() {
       if (navigator.canShare?.({ files: [file] })) {
         await navigator.share({
           files: [file],
-          title: "2026國際佛光會 與大師合影",
-          text: "2026國際佛光會 世界會員代表大會｜與大師合影",
+          title: "佛光山台北道場｜2026年為考生祈福",
+          text: "心定，智慧開。分享我的考生祈福紀念照。",
         });
         return;
       }
       if (navigator.share) {
         await navigator.share({
-          title: "2026國際佛光會 與大師合影",
-          text: "2026國際佛光會 世界會員代表大會｜與大師合影",
+          title: "佛光山台北道場｜2026年為考生祈福",
+          text: "心定，智慧開。分享我的考生祈福紀念照。",
           url: window.location.href,
         });
         return;
@@ -460,7 +460,7 @@ export function PhotoBooth() {
             <>
               <img
                 src={frame.overlay}
-                alt="活動圖框"
+                alt={`${frame.label}祈福相框`}
                 className="pointer-events-none absolute inset-0 z-10 h-full w-full select-none object-contain"
               />
               {recording && (
@@ -564,12 +564,14 @@ export function PhotoBooth() {
               <button
                 key={f.id}
                 onClick={() => setFrameIdx(i)}
+                aria-pressed={i === frameIdx}
+                aria-label={f.label}
                 className={`overflow-hidden rounded-xl border-2 transition ${
                   i === frameIdx ? "border-primary shadow-frame" : "border-border opacity-80"
                 }`}
               >
                 <img src={f.url} alt={f.label} className="aspect-square w-full bg-card object-contain" />
-                <span className="block bg-card py-1 text-xs text-card-foreground">{f.label}</span>
+                <span className="block bg-card py-2 text-sm text-card-foreground">{f.label}</span>
               </button>
             ))}
           </div>

@@ -1,51 +1,48 @@
-# Love Light Memories
+# 佛光山台北道場｜2026年為考生祈福
 
-開發一個[2026國際佛光會 世界會員代表大會]的活動網站
-有兩個頁籤
-一個是[活動內容]
-一個是[拍貼機]
+由 [vinnyhuang-enfj/photobooth-blessed-frames](https://github.com/vinnyhuang-enfj/photobooth-blessed-frames) 改製的繁體中文活動網站，保留 React、TanStack Start、Vite 與原有拍貼功能。
 
-[活動內容]此頁放上圖檔：活動內容.png
+## 網站內容
 
-[拍貼機]
-會開啟[拍照模式]
-可以選擇[圖框樣式]：
-圖框01.png
-圖框02.png
+- 考生祈福首頁與活動資訊區。
+- 六款主題相框：金榜題名、智慧如海、心定自在、光明前程、福慧雙修、自信應考。
+- 前後鏡頭切換、拍照預覽、PNG 下載與裝置支援的原生分享。
+- 五秒錄影、影片預覽及下載；麥克風授權被拒絕時仍可錄製無聲影片。
+- 照片與影片在使用者裝置內合成，不會上傳至伺服器。
 
-相機的畫面要出現在[圖框樣式]的中間正方形黑色區塊位置。
+插畫與相框目前為主題設計示意。尚未提供正式海報、活動日期、流程、報名方式及正式標誌；首頁已明示待補充，未沿用來源專案的其他活動資訊。蓮花圖示為示意圖，非道場正式標誌。
 
-在預覽與成品輸出時加入對位微調（拖曳/滑桿），讓黑色區塊內的照片永遠完全居中且不被裁切。
+## 本機開發
 
-請讓外框不要被中間的鏡頭蓋住，拍照後，將外框與鏡頭拍照的照片可以結合一張照片後可以預覽。
+需要 Node.js 22.12 以上或 Node.js 24，以及 Bun。
 
-相機可以翻轉鏡頭
-拍照完成後可以[預覽照片]，照片顯示在選擇[圖框樣式]的中間正方形黑色區塊位置。
-
-可以
-點選[儲存照片]按鈕：必須把預覽的照片成品(有外框以及有拍攝照片)下載到使用者手機。
-
-點選[重新拍照]按鈕：回到[拍照模式]
-
-This project was built with [Lovable](https://lovable.dev).
-
-**Live app**: https://photobooth-blessed-frames.lovable.app
-
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/471a1052-9867-425d-9465-dab5e532f96f).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
-
-```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
-npm run dev
+```powershell
+bun install --frozen-lockfile
+bun run dev -- --host 127.0.0.1 --port 4173
 ```
+
+開啟 http://127.0.0.1:4173/ 。未安裝 Bun 時可將上述 `bun` 改為 `npx --yes bun`。
+
+```powershell
+bun run typecheck
+bun run build
+bunx playwright install chromium
+bun run test:e2e
+```
+
+建置會預先產生首頁 HTML，靜態輸出位於 `.output/public/`。`.openai/hosting.json` 記錄 Sites 網站與靜態輸出設定。外部網域需要 HTTPS 才能使用相機；本機 localhost 與 127.0.0.1 可供測試。
+
+## 修改活動內容
+
+- 首頁及活動資訊：`src/routes/index.tsx`
+- 網站語言與共用 metadata：`src/routes/__root.tsx`
+- 相框圖檔：`public/frames/frame01.svg` 至 `frame06.svg`
+- 相框畫布及照片位置：`src/lib/frames.ts`
+- 拍照、錄影、儲存與分享：`src/components/PhotoBooth.tsx`
+- 樣式：`src/styles.css`
+
+目前相框尺寸 1200 × 1200，照片視窗為 x=90、y=220、寬1020、高760。若更換正式相框，需一併更新圖片透明區域與照片視窗數值。
+
+自動化測試使用模擬相機及麥克風，涵蓋四種螢幕寬度、六款相框照片合成及 PNG 下載、鏡頭切換、分享參數、相機釋放、五秒影片錄製與下載、相機拒絕授權。真實手機相簿及系統分享選單仍需在實機確認。
+
+來源專案的舊海報、舊相框及其資產描述檔仍保留作為來源紀錄，目前網站不會使用。來源專案的 Vercel 與額外 GitHub 工作流程亦仍保留；如要另行在 Vercel 發布，需先依此版本的靜態輸出設定調整。

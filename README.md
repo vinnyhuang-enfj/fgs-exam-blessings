@@ -2,6 +2,8 @@
 
 由 [vinnyhuang-enfj/photobooth-blessed-frames](https://github.com/vinnyhuang-enfj/photobooth-blessed-frames) 改製的繁體中文活動網站，保留 React、TanStack Start、Vite 與原有拍貼功能。
 
+程式儲存庫：[vinnyhuang-enfj/fgs-exam-blessings](https://github.com/vinnyhuang-enfj/fgs-exam-blessings)。
+
 ## 網站內容
 
 - 考生祈福首頁與活動資訊區。
@@ -49,4 +51,4 @@ bun run test:e2e
 
 自動化測試使用模擬相機及麥克風，涵蓋四種螢幕寬度、四款相框順序、照片合成、插畫保留及 PNG 下載、鏡頭切換、分享參數、相機釋放、五秒影片錄製與下載、相機拒絕授權。真實手機相簿及系統分享選單仍需在實機確認。
 
-來源專案的舊海報、舊相框及其資產描述檔仍保留作為來源紀錄，目前網站不會使用。來源專案的 Vercel 與額外 GitHub 工作流程亦仍保留；如要另行在 Vercel 發布，需先依此版本的靜態輸出設定調整。
+來源專案的舊海報、舊相框及其資產描述檔仍保留作為來源紀錄，目前網站不會使用。來源專案的 Vercel 與額外 GitHub 工作流程亦仍保留；舊網站素材抓取工作流程已改為僅手動執行。如要另行在 Vercel 發布，需先依此版本的靜態輸出設定調整。

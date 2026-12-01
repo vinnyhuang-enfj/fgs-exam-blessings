@@ -2,8 +2,6 @@ name: Auto Fetch Lovable Assets
 
 on:
   workflow_dispatch:
-  push:
-    branches: [ main ]
 
 jobs:
   download_assets:

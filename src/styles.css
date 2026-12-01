@@ -2,6 +2,14 @@
 @source "../src";
 @import "tw-animate-css";
 
+@font-face {
+  font-family: "WangHanZongRound";
+  src: url("/fonts/HanWangYenHeavy.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 /*
@@ -19,6 +27,7 @@
  */
 
 @theme inline {
+  --font-sans: "WangHanZongRound", sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -140,7 +149,7 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
-    font-family: "Noto Sans TC", "Microsoft JhengHei", system-ui, sans-serif;
+    font-family: "WangHanZongRound", sans-serif;
     font-size: 1rem;
     line-height: 1.7;
   }
@@ -207,7 +216,7 @@
 }
 .brand { display: flex; align-items: center; gap: .8rem; color: var(--primary); font-weight: 700; font-size: 1.2rem; letter-spacing: .12em; }
 .brand small { display: block; font-size: .875rem; font-weight: 400; letter-spacing: .14em; color: var(--foreground); }
-.header-wish { color: var(--secondary-foreground); font-family: "Noto Serif TC", "PMingLiU", serif; letter-spacing: .2em; }
+.header-wish { color: var(--secondary-foreground); letter-spacing: .2em; }
 .site-nav { display: flex; justify-content: center; gap: 2rem; position: sticky; top: 0; z-index: 30; border-block: 1px solid var(--border); background: var(--card); }
 .nav-button { display: inline-flex; align-items: center; gap: .6rem; padding: .9rem .5rem; font-size: .95rem; border-bottom: 3px solid transparent; color: var(--foreground); }
 .nav-button.active { color: var(--primary); border-bottom-color: var(--primary); font-weight: 700; }
@@ -217,7 +226,7 @@
 .eyebrow { color: var(--primary); font-size: .875rem; letter-spacing: .17em; font-weight: 600; }
 .keepsake-section { background: var(--card); padding: 3.5rem 2rem; border-top: 1px solid var(--border); }
 .section-heading { text-align: center; margin-bottom: 2rem; }
-.section-heading h1, .section-heading h2 { font-family: "Noto Serif TC", "PMingLiU", serif; font-size: clamp(1.7rem, 3vw, 2.25rem); font-weight: 700; margin: .4rem 0 .65rem; }
+.section-heading h1, .section-heading h2 { font-size: clamp(1.7rem, 3vw, 2.25rem); font-weight: 700; margin: .4rem 0 .65rem; }
 .section-heading > p:last-child { color: var(--muted-foreground); }
 .blessing-steps { max-width: 1000px; margin: 2.5rem auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
 .blessing-step { text-align: center; padding: 0 1rem; }
@@ -226,6 +235,7 @@
 .blessing-step p { color: var(--muted-foreground); font-size: .95rem; }
 .booth-section { padding: 2.5rem 1rem 3rem; }
 .booth-section .text-xs { font-size: .875rem; }
+.toaster[data-sonner-toaster] { font-family: inherit; }
 .booth-privacy { text-align: center; max-width: 600px; margin: .5rem auto 0; font-size: .875rem; color: var(--muted-foreground); }
 .site-footer { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 1rem; padding: 2rem 1rem; border-top: 3px solid var(--accent); background: var(--gradient-hero); font-size: .875rem; }
 .site-footer p { color: oklch(1 0 0); font-weight: 600; }

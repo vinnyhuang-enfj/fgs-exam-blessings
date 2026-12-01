@@ -30,7 +30,7 @@ function Index() {
           <img src="/lotus.svg" alt="" width="44" height="44" />
           <span>佛光山台北道場<small>2026年為考生祈福</small></span>
         </a>
-        <span className="header-wish">心定・智慧開</span>
+        <span className="header-wish">心定·智慧開</span>
       </header>
 
       <nav className="site-nav" aria-label="主要導覽">

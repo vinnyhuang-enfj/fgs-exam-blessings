@@ -25,7 +25,7 @@ function describeError(err: unknown): CamError {
   const name = (err as { name?: string })?.name ?? "";
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
   const settingsHint = isIOS
-    ? "iPhone / iPad：點網址列左側的「ᴀA」→ 網站設定 → 相機 → 允許，再按下方「重新嘗試」。"
+    ? "iPhone / iPad：點網址列左側的「AA」→ 網站設定 → 相機 → 允許，再按下方「重新嘗試」。"
     : "點網址列左側的鎖頭圖示 → 權限 / 相機 → 允許，再按下方「重新嘗試」。";
 
   switch (name) {

@@ -1,6 +1,7 @@
 import { Camera, CameraOff } from "lucide-react";
 import { toast } from "sonner";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { detectExternalBrowser } from "@/lib/external-browser";
 
 import {
   DEFAULT_ADJUST,
@@ -24,6 +25,7 @@ type CamError = {
 function describeError(err: unknown): CamError {
   const name = (err as { name?: string })?.name ?? "";
   const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+  const externalBrowser = detectExternalBrowser(navigator.userAgent, navigator.platform, navigator.maxTouchPoints);
   const settingsHint = isIOS
     ? "iPhone / iPad：點網址列左側的「AA」→ 網站設定 → 相機 → 允許，再按下方「重新嘗試」。"
     : "點網址列左側的鎖頭圖示 → 權限 / 相機 → 允許，再按下方「重新嘗試」。";
@@ -34,7 +36,9 @@ function describeError(err: unknown): CamError {
       return {
         title: "相機權限被拒絕",
         message: "瀏覽器目前封鎖了本網站的相機權限，需要重新授權才能使用「與佛合影」。",
-        hints: [settingsHint, "若使用 LINE、Facebook 等 App 內建瀏覽器，請改用 Safari 或 Chrome 開啟本頁。"],
+        hints: externalBrowser
+          ? [`請按頁面上方「使用 ${externalBrowser} 開啟」；若 App 限制切換，請複製網址，貼到 ${externalBrowser} 開啟。`]
+          : [settingsHint],
         canRetry: true,
       };
     case "NotFoundError":

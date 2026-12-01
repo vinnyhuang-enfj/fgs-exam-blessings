@@ -16,6 +16,12 @@
 
 全站使用隨站提供的「王漢宗特圓體繁」（HanWangYenHeavy），含標題、按鈕與提示訊息。網頁字型位於 `public/fonts/HanWangYenHeavy.woff2`，原始 TTF 與授權資訊一併保存在 `public/fonts/`。四款上傳相框保留原圖文字與插畫，中央照片區透過 SVG 遮罩顯示，預覽、照片與影片使用同一合成圖層。活動海報保留提供的原圖。
 
+## App 內建瀏覽器
+
+偵測到 LINE、Facebook 等常見 App 內建瀏覽器時，會在進頁後自動嘗試開啟 iOS Safari 或 Android Chrome，並提供對應開啟按鈕、複製網址與選單操作提示。`view=booth` 會保留「與佛合影」頁面；Android 回退網址的 `browserFallback=1` 會停止自動重試，避免循環跳轉。剪貼簿被拒絕時會顯示可手動複製的網址。
+
+自動切換受手機、App 與瀏覽器版本限制，不能保證免點擊。Safari 使用 `x-safari-https:` 嘗試開啟（iOS 17+，參見 [WebKit 討論](https://bugs.webkit.org/show_bug.cgi?id=240025#c9)），並非各 App 保證支援的介面；Android 使用指定 `com.android.chrome` 的 [Intent 連結](https://developer.chrome.com/docs/android/intents)，Chrome 未安裝或 App 攔截時須使用備援操作。一般 Safari／Chrome 不會觸發切換。自動化測試模擬裝置與 App 的使用者代理、驗證瀏覽器發出的導向請求與備援操作；實際離開 LINE／Facebook 並開啟手機瀏覽器仍須實機確認。
+
 ## 本機開發
 
 需要 Node.js 22.12 以上或 Node.js 24，以及 Bun。

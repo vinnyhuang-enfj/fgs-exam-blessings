@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Camera, Heart, Download } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { PhotoBooth } from "@/components/PhotoBooth";
+import { ExternalBrowserNotice } from "@/components/ExternalBrowserNotice";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -23,8 +24,13 @@ export const Route = createFileRoute("/")({
 function Index() {
   const [tab, setTab] = useState<"event" | "booth">("event");
 
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("view") === "booth") setTab("booth");
+  }, []);
+
   return (
     <main className="min-h-screen bg-background">
+      <ExternalBrowserNotice view={tab} />
       <header className="site-header">
         <a href="/" className="brand" aria-label="佛光山台北道場首頁">
           <img src="/lotus.svg" alt="" width="44" height="44" />

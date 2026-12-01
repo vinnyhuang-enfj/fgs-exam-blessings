@@ -2,6 +2,7 @@ import { Camera, CameraOff } from "lucide-react";
 import { toast } from "sonner";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { detectExternalBrowser } from "@/lib/external-browser";
+import { prepareShareVideo, RECORDING_MIME_TYPES, videoShareProblem, type VideoShareProblem } from "@/lib/video-sharing";
 
 import {
   DEFAULT_ADJUST,
@@ -77,7 +78,7 @@ const isAppleMobile = () =>
  * Use the native share sheet (Save Image / Save Video) there, and fall back
  * to a normal download on every other platform.
  */
-async function saveToPhotos(url: string, name: string, mime: string, label: string) {
+async function saveToPhotos(url: string, name: string, mime: string, label: string, preparedFile?: File) {
   const download = () => {
     const a = document.createElement("a");
     a.href = url;
@@ -93,8 +94,7 @@ async function saveToPhotos(url: string, name: string, mime: string, label: stri
   }
 
   try {
-    const blob = await (await fetch(url)).blob();
-    const file = new File([blob], name, { type: blob.type || mime });
+    const file = preparedFile ?? new File([await (await fetch(url)).blob()], name, { type: mime });
     if (navigator.canShare?.({ files: [file] })) {
       await navigator.share({ files: [file] });
       return;
@@ -124,17 +124,22 @@ export function PhotoBooth() {
   const [armed, setArmed] = useState(false);
   const [countdown, setCountdown] = useState(5);
   const [videoUrl, setVideoUrl] = useState<string | null>(null);
+  const [processingVideo, setProcessingVideo] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
+  const [sharingVideo, setSharingVideo] = useState(false);
+  const [videoProblem, setVideoProblem] = useState<VideoShareProblem | null>(null);
 
   const frame = FRAMES[frameIdx]!;
   const mirror = facing === "user";
 
   const recorderRef = useRef<MediaRecorder | null>(null);
-  const chunksRef = useRef<BlobPart[]>([]);
+  const chunksRef = useRef<Blob[]>([]);
   const rafRef = useRef<number | null>(null);
   const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
   const liveRef = useRef<{ frame: Frame; mirror: boolean }>({ frame, mirror });
   liveRef.current = { frame, mirror };
-  const videoExtRef = useRef("mp4");
+  const videoFileRef = useRef<File | null>(null);
+  const recordingRun = useRef(0);
   const audioStreamRef = useRef<MediaStream | null>(null);
 
 
@@ -251,6 +256,10 @@ export function PhotoBooth() {
   const startRecording = async () => {
     const video = videoRef.current;
     if (!video || !video.videoWidth || recording) return;
+    const run = ++recordingRun.current;
+    videoFileRef.current = null;
+    setVideoReady(false);
+    setVideoProblem(null);
     setArmed(false);
     if (typeof MediaRecorder === "undefined") {
       toast.error("此瀏覽器不支援錄影功能");
@@ -274,15 +283,7 @@ export function PhotoBooth() {
     };
     draw();
 
-    const candidates = [
-      "video/mp4;codecs=avc1",
-      "video/mp4",
-      "video/webm;codecs=vp9",
-      "video/webm;codecs=vp8",
-      "video/webm",
-    ];
-    const mime = candidates.find((t) => MediaRecorder.isTypeSupported?.(t)) ?? "";
-    videoExtRef.current = mime.includes("mp4") ? "mp4" : "webm";
+    const mime = RECORDING_MIME_TYPES.find((type) => MediaRecorder.isTypeSupported(type)) ?? "";
 
     // request microphone; recording continues silently if denied
     try {
@@ -299,16 +300,30 @@ export function PhotoBooth() {
     rec.ondataavailable = (e) => {
       if (e.data.size) chunksRef.current.push(e.data);
     };
-    rec.onstop = () => {
+    rec.onstop = async () => {
       cleanupRecording();
+      stream.getTracks().forEach((track) => track.stop());
+      if (run !== recordingRun.current) return;
       setRecording(false);
-      const blob = new Blob(chunksRef.current, { type: mime || "video/webm" });
-      setVideoUrl((prev) => {
-        if (prev) URL.revokeObjectURL(prev);
-        return URL.createObjectURL(blob);
-      });
+      setProcessingVideo(true);
+      const actualMime = rec.mimeType || chunksRef.current[0]?.type || mime || "video/webm";
+      const blob = new Blob(chunksRef.current, { type: actualMime });
+      const rawType = actualMime.split(";")[0]!;
+      videoFileRef.current = new File([blob], `FGS-Taipei-Exam-2026-${Date.now()}.${rawType === "video/mp4" ? "mp4" : "webm"}`, { type: rawType });
+      setVideoUrl(URL.createObjectURL(blob));
       setMode("video");
-      toast.success("錄影完成");
+      try {
+        const file = await prepareShareVideo(blob);
+        if (run !== recordingRun.current) return;
+        videoFileRef.current = file;
+        setVideoUrl(URL.createObjectURL(file));
+        setVideoReady(true);
+        toast.success("錄影完成，可儲存或分享 MP4");
+      } catch {
+        if (run === recordingRun.current) setVideoProblem({ title: "無法完成 MP4 影片製作", description: "此裝置未能完成影片轉換。可先儲存原始錄影，或重新錄影；原始聲音與影像均已保留。" });
+      } finally {
+        if (run === recordingRun.current) setProcessingVideo(false);
+      }
     };
     recorderRef.current = rec;
     rec.start();
@@ -321,47 +336,56 @@ export function PhotoBooth() {
     timersRef.current.push(setTimeout(() => stopRecording(), 5_000));
   };
 
-  useEffect(() => cleanupRecording, []);
+  useEffect(() => () => {
+    recordingRun.current++;
+    const rec = recorderRef.current;
+    if (rec && rec.state !== "inactive") {
+      rec.onstop = null;
+      rec.stop();
+      rec.stream.getTracks().forEach((track) => track.stop());
+    }
+    cleanupRecording();
+  }, []);
 
-  const videoFileName = () => `FGS-Taipei-Exam-2026-${Date.now()}.${videoExtRef.current}`;
+  useEffect(() => () => { if (videoUrl) URL.revokeObjectURL(videoUrl); }, [videoUrl]);
 
   const saveVideo = async () => {
-    if (!videoUrl) return;
+    const file = videoFileRef.current;
+    if (!videoUrl || !file) return;
     await saveToPhotos(
       videoUrl,
-      videoFileName(),
-      videoExtRef.current === "mp4" ? "video/mp4" : "video/webm",
+      file.name,
+      file.type,
       "影片",
+      file,
     );
   };
 
   const shareVideo = async () => {
-    if (!videoUrl) return;
+    const file = videoFileRef.current;
+    if (!file || !videoReady || sharingVideo) return;
+    setVideoProblem(null);
+    if (!navigator.share || (navigator.canShare && !navigator.canShare({ files: [file] }))) {
+      setVideoProblem({ title: "此裝置目前無法直接分享影片附件", description: "請先儲存 MP4，再從 LINE 的相簿或檔案選取影片。" });
+      return;
+    }
+    setSharingVideo(true);
     try {
-      const blob = await (await fetch(videoUrl)).blob();
-      const file = new File([blob], videoFileName(), { type: blob.type || "video/mp4" });
-      if (navigator.canShare?.({ files: [file] })) {
-        await navigator.share({
-          files: [file],
-          title: "佛光山台北道場｜2026年為考生祈福",
-          text: "心定，智慧開。分享我的「與佛合影」祈福紀念影片。",
-        });
-        return;
-      }
-      throw new Error("unsupported");
+      // The File is prepared before this click. Keep the native share call in the user gesture.
+      await navigator.share({ files: [file] });
     } catch (err) {
       if ((err as { name?: string })?.name === "AbortError") return;
-      toast.error("此瀏覽器不支援直接分享影片", {
-        description: "請先按「儲存錄影」，再到 LINE、Facebook、Instagram 或 Gmail 附上影片分享。",
-      });
+      setVideoProblem(videoShareProblem(err));
+    } finally {
+      setSharingVideo(false);
     }
   };
 
   const reRecord = () => {
-    setVideoUrl((prev) => {
-      if (prev) URL.revokeObjectURL(prev);
-      return null;
-    });
+    videoFileRef.current = null;
+    setVideoUrl(null);
+    setVideoReady(false);
+    setVideoProblem(null);
     setMode("camera");
   };
 
@@ -593,13 +617,20 @@ export function PhotoBooth() {
         )}
         {mode === "video" && (
           <>
-            <button onClick={saveVideo} className="btn-gold">儲存錄影</button>
-            <button onClick={shareVideo} className="btn-gold">分享錄影</button>
-            <button onClick={reRecord} className="btn-outline">重新錄影</button>
+            <button onClick={saveVideo} className="btn-gold disabled:opacity-50" disabled={processingVideo || sharingVideo}>儲存錄影</button>
+            <button onClick={shareVideo} className="btn-gold disabled:opacity-50" disabled={processingVideo || !videoReady || sharingVideo}>{sharingVideo ? "正在開啟分享…" : "分享錄影"}</button>
+            <button onClick={reRecord} className="btn-outline disabled:opacity-50" disabled={processingVideo || sharingVideo}>重新錄影</button>
           </>
         )}
       </div>
 
+      {processingVideo && <p role="status" className="text-center text-sm text-foreground">正在準備可分享的 MP4 影片，請稍候…</p>}
+      {videoProblem && (
+        <div role="alert" className="space-y-2 rounded-xl border border-destructive/30 bg-destructive/10 p-4">
+          <p className="text-sm font-bold text-destructive">{videoProblem.title}</p>
+          <p className="text-sm text-foreground">{videoProblem.description}</p>
+        </div>
+      )}
     </div>
   );
 }

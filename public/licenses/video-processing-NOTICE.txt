@@ -1,0 +1,17 @@
+Video processing dependencies
+
+Mediabunny and @mediabunny/aac-encoder, version 1.66.5
+Copyright (c) Vanilagy and contributors. Mozilla Public License 2.0.
+License: mediabunny-MPL-2.0.txt
+Unmodified source packages (including source and build instructions):
+https://registry.npmjs.org/mediabunny/-/mediabunny-1.66.5.tgz
+https://registry.npmjs.org/@mediabunny/aac-encoder/-/aac-encoder-1.66.5.tgz
+Project: https://github.com/Vanilagy/mediabunny
+
+The optional AAC encoder includes an unmodified FFmpeg AAC encoder build
+licensed under LGPL 2.1 or later, without GPL/nonfree components.
+License: ffmpeg-LGPL-2.1.txt
+FFmpeg source revision: 60a2818f76dcd1fee3155b1791304af104a0fc1b
+Source: https://github.com/FFmpeg/FFmpeg/tree/60a2818f76dcd1fee3155b1791304af104a0fc1b
+Build instructions and bridge source: @mediabunny/aac-encoder source package above.
+The worker/encoder module can be replaced by rebuilding that package.

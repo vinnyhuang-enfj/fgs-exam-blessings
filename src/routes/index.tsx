@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Camera, Heart, Download, Sparkles } from "lucide-react";
+import { Camera, Heart, Download } from "lucide-react";
 import { useState } from "react";
 import { PhotoBooth } from "@/components/PhotoBooth";
 
@@ -51,20 +51,21 @@ function Index() {
 
       {tab === "event" ? (
         <>
-          <section className="blessing-hero" aria-labelledby="event-title">
-            <div className="hero-copy">
-              <p className="eyebrow"><span />2026年為考生祈福</p>
-              <h1 id="event-title">每一分努力，<br />都有<span>祝福相伴。</span></h1>
-              <p className="hero-description">願你心有所定，學有所成。<br />讓佛光山台北道場的祝福，陪伴你從容應考，<br className="hidden sm:block" />走向屬於自己的光明前程。</p>
-              <button className="btn-gold hero-cta" onClick={() => setTab("booth")}>
+          <section className="event-section" aria-labelledby="event-title">
+            <div className="section-heading">
+              <p className="eyebrow">佛光山台北道場</p>
+              <h1 id="event-title">2026年為考生祈福禮</h1>
+              <button className="btn-gold event-cta" onClick={() => setTab("booth")}>
                 <Camera size={20} aria-hidden="true" />拍下我的祈福照
               </button>
-              <p className="hero-note">為自己加油，也把祝福送給身邊的考生。</p>
             </div>
-            <div className="hero-art">
-              <img src="/blessing-illustration.svg" alt="書本上綻放的蓮花，象徵學習與智慧的祝福" width="600" height="600" />
-              <div className="art-caption"><Sparkles size={18} aria-hidden="true" /><span>心定，智慧開。<small>願每一位考生，自信前行。</small></span></div>
-            </div>
+            <img
+              src="/images/佛光山台北道場-2026為考生祈福禮.png"
+              alt="佛光山台北道場－2026年為考生祈福禮活動海報"
+              width="941"
+              height="1672"
+              className="event-poster"
+            />
           </section>
 
           <section className="keepsake-section" aria-labelledby="keepsake-title">
@@ -84,10 +85,6 @@ function Index() {
                   <h3>{title}</h3><p>{text}</p>
                 </div>
               ))}
-            </div>
-            <div className="activity-notice">
-              <p><strong>活動資訊</strong>　活動日期、流程與報名方式待道場公告後補充。</p>
-              <p>本頁插畫與相框為主題設計示意，正式活動視覺待確認。</p>
             </div>
           </section>
         </>

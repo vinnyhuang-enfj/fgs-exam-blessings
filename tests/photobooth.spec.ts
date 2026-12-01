@@ -7,10 +7,24 @@ test("首頁主題、行動入口與四種螢幕寬度", async ({ page }, testIn
   await page.goto("/", { waitUntil: "networkidle" });
   await expect(page).toHaveTitle("佛光山台北道場｜2026年為考生祈福");
   await expect(page.locator("html")).toHaveAttribute("lang", "zh-Hant");
-  await expect(page.getByText("活動日期、流程與報名方式待道場公告後補充。", { exact: false })).toBeVisible();
+  const poster = page.getByAltText("佛光山台北道場－2026年為考生祈福禮活動海報");
+  await expect(poster).toBeVisible();
+  const posterUrl = await poster.getAttribute("src");
+  expect(posterUrl).toBe("/images/佛光山台北道場-2026為考生祈福禮.png");
+  const posterResponse = await page.request.get(posterUrl!);
+  expect(await posterResponse.body()).toEqual(await readFile(new URL("../public/images/佛光山台北道場-2026為考生祈福禮.png", import.meta.url)));
+  await expect(page.getByText("活動日期、流程與報名方式待道場公告後補充。", { exact: false })).toHaveCount(0);
   for (const width of [320, 390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+    const posterSize = await poster.evaluate((img: HTMLImageElement) => ({
+      naturalWidth: img.naturalWidth,
+      naturalHeight: img.naturalHeight,
+      displayedRatio: img.getBoundingClientRect().width / img.getBoundingClientRect().height,
+    }));
+    expect(posterSize.naturalWidth).toBe(941);
+    expect(posterSize.naturalHeight).toBe(1672);
+    expect(posterSize.displayedRatio).toBeCloseTo(941 / 1672, 2);
     await page.screenshot({ path: testInfo.outputPath(`home-${width}.png`), fullPage: true });
   }
   await page.getByRole("button", { name: "拍下我的祈福照" }).click();

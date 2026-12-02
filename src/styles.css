@@ -226,12 +226,12 @@
 .event-video { aspect-ratio: 16 / 9; min-height: 204px; }
 .event-cta { display: inline-flex; align-items: center; gap: .7rem; margin-top: .8rem; padding: .8rem 1.8rem; font-size: 1rem; }
 .eyebrow { color: var(--primary); font-size: .875rem; letter-spacing: .17em; font-weight: 600; }
-.keepsake-section { background: var(--card); padding: 3.5rem 2rem; border-top: 1px solid var(--border); }
+.keepsake-section { background: var(--card); padding: 3.5rem 2rem 1.5rem; border-top: 1px solid var(--border); }
 .section-heading { text-align: center; margin-bottom: 2rem; }
 .section-heading h1, .section-heading h2 { font-size: clamp(1.7rem, 3vw, 2.25rem); font-weight: 700; margin: .4rem 0 .65rem; }
 .section-heading > p:last-child { color: var(--muted-foreground); }
 .keepsake-section .section-heading > p:last-child { white-space: nowrap; font-size: clamp(.875rem, 4vw, 1rem); }
-.blessing-steps { max-width: 1000px; margin: 2.5rem auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+.blessing-steps { max-width: 1000px; margin: 2.5rem auto 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
 .blessing-step { text-align: center; }
 .step-icon { width: 58px; height: 58px; display: inline-flex; align-items: center; justify-content: center; color: var(--secondary-foreground); background: var(--secondary); border-radius: 50%; margin-bottom: .9rem; }
 .blessing-step h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: .5rem; }
@@ -257,6 +257,6 @@
   .site-nav { gap: 1.2rem; }
   .event-section { padding: 1.5rem .75rem 2rem; }
   .event-video-section { padding: 0 .75rem 2rem; }
-  .keepsake-section { padding: 2.5rem 1rem; }
+  .keepsake-section { padding: 2.5rem 1rem 1.5rem; }
   .footer-wish { flex-basis: 100%; margin-left: 0; text-align: center; }
 }

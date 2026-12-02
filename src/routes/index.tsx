@@ -93,6 +93,19 @@ function Index() {
               ))}
             </div>
           </section>
+          <section className="event-video-section" aria-label="活動影片">
+            <iframe
+              className="event-video"
+              src="https://www.youtube.com/embed/8z_dv6ElMLc?playsinline=1"
+              title="2026佛光山台北道場考生祈福禮影片"
+              width="780"
+              height="439"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </section>
         </>
       ) : (
         <section className="booth-section" aria-labelledby="booth-title">
